@@ -66,16 +66,6 @@ Host token
   RemoteCommand sh -c "docker logs lab 2>&1 | grep -oP 'token=\K[0-9a-f]+' | tail -1"
 ```
 
-## WiFi Power Saving
-
-I observed material lag in SSH sessions and `treehouse` hosted web apps via
-tailscale. I read that disabling WiFi power saving can improve performance.
-Perform these steps on both the laptop and server:
-
-- Run `sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf`
-- Edit `= 3` to `= 2` for maximum WiFi power, save and exit
-- Run `sudo systemctl restart NetworkManager`
-
 ## Maintenance
 
 Generally, the server is low maintenance. Approximately once
