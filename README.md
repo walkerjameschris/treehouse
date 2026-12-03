@@ -49,6 +49,18 @@ to get up and running.
   - Uncomment `DB_STORAGE_TYPE: 'HDD'` is in `docker-compose.yml`
 - Update the system, pull images, and run containers with `sudo ./update.sh`
 
+## WiFI Card
+
+The MediaTek card in the server (MT7922) has known issues with throttling. After some
+digging, it seems it can be improved with some configuration changes. The following
+commands can be run in an SSH session to `treehouse` and may improve lag:
+
+```sh
+echo "options mt7921e disable_aspm=1" | sudo tee /etc/modprobe.d/mt7921e.conf
+sudo modprobe -r mt7921e && sudo modprobe mt7921e
+sudo systemctl restart NetworkManager
+```
+
 ## Laptop Setup
 
 - Install `tailscale` (same as above)
