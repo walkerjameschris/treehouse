@@ -49,7 +49,7 @@ to get up and running.
   - Uncomment `DB_STORAGE_TYPE: 'HDD'` is in `docker-compose.yml`
 - Update the system, pull images, and run containers with `sudo ./update.sh`
 
-## WiFI Performance
+## WiFi Performance
 
 The MediaTek card in the server (MT7922) has known issues with throttling. After some
 digging, it seems it can be improved with some configuration changes. The following
