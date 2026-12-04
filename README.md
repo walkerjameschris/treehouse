@@ -47,6 +47,10 @@ to get up and running.
     - `DB_DATA_LOCATION=/mnt/raid/immich/postgres`
     - `DB_PASSWORD=<a new database password>`
   - Uncomment `DB_STORAGE_TYPE: 'HDD'` is in `docker-compose.yml`
+- Turn of WiFi power saving
+  - `sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf`
+  - Change 3 to 2
+  - Run `sudo systemctl restart NetworkManager`
 - Update the system, pull images, and run containers with `sudo ./update.sh`
 
 ## Laptop Setup
