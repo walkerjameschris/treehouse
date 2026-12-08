@@ -28,6 +28,7 @@ if [ "$(findmnt -n -o FSTYPE -T "$BACKUP_DRIVE")" != "ext4" ]; then
 fi
 
 # Halt all Docker images
+(cd audiobookshelf/ && docker compose down)
 (cd immich/ && docker compose down)
 (cd lab/ && docker compose down)
 (cd memos/ && docker compose down)
@@ -41,6 +42,7 @@ fi
 rsync -av --delete --info=progress2 --exclude="lost+found" /mnt/raid/ "$BACKUP_DRIVE"
 
 # Restart Docker images
+(cd audiobookshelf/ && docker compose up -d)
 (cd immich/ && docker compose up -d)
 (cd lab/ && docker compose up -d)
 (cd memos/ && docker compose up -d)
