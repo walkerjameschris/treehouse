@@ -1,0 +1,10 @@
+services:
+
+  foldercast:
+    image: ghcr.io/ahmedlemine/foldercast:latest
+    container_name: foldercast
+    ports:
+      - "8123:8123"
+    volumes:
+      - /mnt/raid/podcasts/:/app/library
+    restart: unless-stopped
