@@ -1,5 +1,8 @@
 {
-  "@jupyterlab/apputils-extension:themes" : {
-    "theme" : "JupyterLab Dark"
+  "@jupyterlab/apputils-extension:themes": {
+    "theme": "JupyterLab Dark",
+    "overrides": {
+      "code-font-family": "'JetBrains Mono', monospace"
+    }
   }
 }
