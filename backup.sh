@@ -31,7 +31,6 @@ fi
 (cd immich/ && docker compose down)
 (cd lab/ && docker compose down)
 (cd memos/ && docker compose down)
-(cd pi-hole/ && docker compose down)
 
 # Begin backup (can take a long time) which will:
 # - Backup new files
@@ -45,7 +44,6 @@ rsync -av --delete --info=progress2 --exclude="lost+found" /mnt/raid/ "$BACKUP_D
 (cd immich/ && docker compose up -d)
 (cd lab/ && docker compose up -d)
 (cd memos/ && docker compose up -d)
-(cd pi-hole/ && docker compose up -d)
 
 # Ensure all buffered disk writes are physically flushed
 echo "Syncing disk caches..."
