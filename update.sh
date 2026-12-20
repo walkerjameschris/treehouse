@@ -11,6 +11,7 @@ set -e
 (cd immich/ && docker compose pull && docker compose up -d)
 (cd lab/ && docker compose pull && docker compose up -d)
 (cd memos/ && docker compose pull && docker compose up -d)
+(cd pi-hole/ && docker compose pull && docker compose up -d)
 
 # Cleanup unused images, cache, and volumes
 docker system prune -a -f
