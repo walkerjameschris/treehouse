@@ -1,5 +1,4 @@
 services:
-
   ollama:
     image: ollama/ollama
     container_name: ollama
@@ -15,7 +14,6 @@ services:
               capabilities: [gpu]
     networks:
       - ollama-network
-
   lab:
     build: .
     container_name: lab
@@ -36,10 +34,8 @@ services:
               capabilities: [gpu]
     networks:
       - ollama-network
-
 volumes:
   ollama-models: {}
-
 networks:
   ollama-network:
     driver: bridge
