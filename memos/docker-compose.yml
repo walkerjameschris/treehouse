@@ -1,5 +1,4 @@
 services:
-
   memos:
     image: neosmemo/memos:stable
     container_name: memos
