@@ -1,19 +1,19 @@
 #!/bin/bash
-# This ensures the update script will *halt* if
-# any one command fails (e.g., stopping a Docker
-# image) preventing data corruption
+
+# Ensure the script halts if any command fails (e.g., stopping a Docker
+# container) to prevent data corruption.
 set -e
 
-# Update Ubuntu
+# Update Ubuntu packages.
 (apt update && apt upgrade -y)
 
-# Pull and update all Docker images with minimal downtime
+# Pull and update all Docker containers with minimal downtime.
 (cd immich/ && docker compose pull && docker compose up -d)
 (cd lab/ && docker compose pull && docker compose up -d)
 (cd memos/ && docker compose pull && docker compose up -d)
 
-# Cleanup unused images, cache, and volumes
+# Clean up unused images, cache, and volumes.
 docker system prune -a -f
 
-# Update successful
+# Report completion.
 echo "Success!"
