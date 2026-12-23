@@ -61,16 +61,10 @@ immich_status=$(docker exec immich_postgres psql -U postgres -d immich -t -A -c 
   "select case when count(*) = 0 then 'ok' else 'corrupt' end from integrity_report where type = 'checksum_mismatch'" \
   2>/dev/null || echo "error")
 
-memos_status=$(docker exec memos sqlite3 -readonly \
-  "file:/mnt/raid/memos/memos_prod.db?mode=ro" \
-  "select case when pragma_integrity_check = 'ok' then 'ok' else 'corrupt' end;" \
-  2>/dev/null || echo "error")
-
 raid6_status=$(grep -qE '[U]{4,}' /proc/mdstat && echo "ok" || echo "degraded")
 
 printf "%-10s %s\n" \
   "immich:" "$immich_status" \
-  "memos:"  "$memos_status" \
   "raid6:"  "$raid6_status"
 EOF
 ```
