@@ -23,12 +23,12 @@ to get up and running.
   - `gh auth login`
 - **RAID:**
   - `sudo apt install mdadm`
-  - *New RAID Drives:*
+  - *New RAID:*
     - Ensure all 4 drives are **partition free** and named `sd[a-d]`
     - Create the array `sudo mdadm --create /dev/md0 --level=6 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd`
     - Determine the current location with `cat /proc/mdstat` (wait until complete, this can take a long time)
     - Format the array as `ext4`
-  - *Existing RAID Drives:*
+  - *Existing RAID:*
     - Find drives with `sudo mdadm --examine --scan`
     - Attach drives with `sudo mdadm --assemble --scan`
     - Determine the current location with `cat /proc/mdstat`
