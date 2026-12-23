@@ -11,9 +11,8 @@ BACKUP_DRIVE="/mnt/backup/"
 # plain directory on the machine).
 if ! mountpoint -q "$BACKUP_DRIVE"; then
     echo "Error: $BACKUP_DRIVE not mounted! Try these steps:"
-    echo "- lsblk"
-    echo "- sudo mkdir -p $BACKUP_DRIVE"
-    echo "- sudo mount /dev/sde1 $BACKUP_DRIVE"
+    echo "lsblk"
+    echo "sudo mkdir -p $BACKUP_DRIVE && sudo mount /dev/sde1 $BACKUP_DRIVE"
     exit 1
 fi
 
