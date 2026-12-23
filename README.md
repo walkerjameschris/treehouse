@@ -10,7 +10,7 @@ to get up and running.
 - **NVIDIA Driver:**
   - `sudo ubuntu-drivers devices`
   - `sudo apt update`
-  - Install recommended NVIDIA driver (e.g., `sudo apt install nvidia-driver-570`)
+  - Install recommended NVIDIA driver
   - `sudo reboot`
 - **Tailscale:**
   - `sudo apt install curl` 
@@ -53,7 +53,7 @@ to get up and running.
   - `sudo systemctl restart NetworkManager`
 - **Update:** `sudo ./update.sh`
 - **Reboot:** `sudo reboot`
-- **Configure `.bashrc`:** Run the command below
+- **Configure `.bashrc`:** Run the command below:
 
 ```sh
 cat << 'EOF' >> ~/.bashrc
