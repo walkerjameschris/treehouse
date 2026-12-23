@@ -1,6 +1,9 @@
 # `treehouse` 🌳🏘️
 
-This repo contains configurations and services for my home server.
+This repo contains configurations and services for my home
+server. Services are organized into Docker Compose setups:
+Memos for notes in `memos/`, JupyterLab for data science in
+`lab/`, and Immich for photos in `immich/`.
 
 ## Primary Setup
 
@@ -55,7 +58,7 @@ This repo contains configurations and services for my home server.
 
 ```sh
 cat << 'EOF' >> ~/.bashrc
-immich_status=$(docker exec immich_postgres psql -U postgres -d immich -t -A -c \
+immich_status=$(timeout 5s docker exec immich_postgres psql -U postgres -d immich -t -A -c \
   "select case when count(*) = 0 then 'ok' else 'corrupt' end \
   from integrity_report where type = 'checksum_mismatch'" \
   2>/dev/null || echo "error")
