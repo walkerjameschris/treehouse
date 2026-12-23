@@ -43,7 +43,7 @@ to get up and running.
 - **Reboot:** `sudo reboot`
 - **Immich:**
   - `cp immich/example.env immich/.env`
-  - `nano .env` and change:
+  - `nano immich/.env` and change:
     - `UPLOAD_LOCATION=/mnt/raid/immich/library`
     - `DB_DATA_LOCATION=/mnt/raid/immich/postgres`
     - `DB_PASSWORD=<a new database password>`
