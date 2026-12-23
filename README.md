@@ -58,7 +58,8 @@ to get up and running.
 ```sh
 cat << 'EOF' >> ~/.bashrc
 immich_status=$(docker exec immich_postgres psql -U postgres -d immich -t -A -c \
-  "select case when count(*) = 0 then 'ok' else 'corrupt' end from integrity_report where type = 'checksum_mismatch'" \
+  "select case when count(*) = 0 then 'ok' else 'corrupt' end \
+  from integrity_report where type = 'checksum_mismatch'" \
   2>/dev/null || echo "error")
 
 raid6_status=$(grep -qE '[U]{4,}' /proc/mdstat && echo "ok" || echo "degraded")
