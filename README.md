@@ -1,4 +1,4 @@
-`treehouse` 🌳🏘️
+# `treehouse` 🌳🏘️
 
 ## Primary Setup
 
