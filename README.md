@@ -38,7 +38,7 @@ to get up and running.
   - Follow [`apt` installation here](https://docs.docker.com/engine/install/ubuntu/) 
   - Run the post install steps too
 - **Install NVIDIA Container Toolkit:**
-  - Follow [installation here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+  - Follow [`apt` installation here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
   - `sudo nvidia-ctk runtime configure --runtime=docker`
 - **Reboot:** `sudo reboot`
 - **Immich:**
