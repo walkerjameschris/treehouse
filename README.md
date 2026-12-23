@@ -1,10 +1,8 @@
 # `treehouse` 🌳🏘️
 
-## Primary Setup
-
 This repo contains configurations and services for my home server.
-These steps define the primary requirements needed by the system
-to get up and running.
+
+## Primary Setup
 
 - **OS:** Install recent Ubuntu LTS on the SSD
 - **NVIDIA Driver:**
