@@ -64,9 +64,8 @@ immich_status=$(docker exec immich_postgres psql -U postgres -d immich -t -A -c 
 
 raid6_status=$(grep -qE '[U]{4,}' /proc/mdstat && echo "ok" || echo "degraded")
 
-printf "%-10s %s\n" \
-  "immich:" "$immich_status" \
-  "raid6:"  "$raid6_status"
+echo "Immich Status: $immich_status"
+echo "RAID6 Status:  $raid6_status"
 EOF
 ```
 
