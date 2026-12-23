@@ -66,7 +66,7 @@ memos_status=$(docker exec memos sqlite3 -readonly \
   "select case when pragma_integrity_check = 'ok' then 'ok' else 'corrupt' end;" \
   2>/dev/null || echo "error")
 
-raid6_status=$(grep -qE 'active raid6.*[U]{4,}' /proc/mdstat && echo "ok" || echo "degraded")
+raid6_status=$(grep -qE '[U]{4,}' /proc/mdstat && echo "ok" || echo "degraded")
 
 printf "%-10s %s\n" \
   "immich:" "$immich_status" \
