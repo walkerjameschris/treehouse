@@ -7,7 +7,7 @@ These steps define the primary requirements needed by the system
 to get up and running.
 
 - **OS:** Install recent Ubuntu LTS on the SSD
-- **NVIDIA Driver:**:
+- **NVIDIA Driver:**
   - `sudo ubuntu-drivers devices`
   - `sudo apt update`
   - Install recommended NVIDIA driver (e.g., `sudo apt install nvidia-driver-570`)
