@@ -2,8 +2,9 @@
 
 This repo contains configurations and services for my home
 server. Services are organized into Docker Compose setups:
-Memos for notes in `memos/`, JupyterLab for data science in
-`lab/`, and Immich for photos in `immich/`.
+- Memos for notes in `memos/`
+- JupyterLab for data science in `lab/`
+- Immich for photos in `immich/`
 
 ## Primary Setup
 
